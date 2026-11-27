@@ -1,8 +1,8 @@
 import json, sys, html
 W = sys.argv[1]  # project dir (contains words.json and public/)
-D = 49.2
-words = json.load(open(f"{W}/words.json"))
-fix = {"hayan": "hallan", "como": "cómo", "petro": "Petro"}
+D = 35.8
+words = json.load(open(f"{W}/words2.json"))
+fix = {"hayan": "hallan", "como": "cómo", "petro": "Petro", "malorientes": "malolientes", "Abelardo.": "Abelardo,"}
 for w in words:
     w["text"] = fix.get(w["text"], w["text"])
 # "lo que es es y punto" -> punctuation
@@ -27,10 +27,10 @@ for i, w in enumerate(words):
 cap_html, cap_js = [], []
 for gi, g in enumerate(groups):
     st = g[0]["start"] - 0.05
-    nxt_st = groups[gi + 1][0]["start"] - 0.05 if gi + 1 < len(groups) else D - 3.9
+    nxt_st = groups[gi + 1][0]["start"] - 0.05 if gi + 1 < len(groups) else 32.3
     en = min(nxt_st, g[-1]["end"] + 0.6)
     if gi == len(groups) - 1:
-        en = min(en, 45.9)
+        en = min(en, 32.3)
     spans = "".join(
         f'<span class="w" id="w{gi}_{k}">{html.escape(x["text"].upper())}</span> ' for k, x in enumerate(g))
     cap_html.append(
