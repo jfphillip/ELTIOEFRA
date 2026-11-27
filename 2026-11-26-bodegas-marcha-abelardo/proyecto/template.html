@@ -1,0 +1,185 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:"IDB";src:url(assets/fonts/InterDisplay-Black.otf);font-weight:900}
+@font-face{font-family:"IDX";src:url(assets/fonts/InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:"IB";src:url(assets/fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:"IS";src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"IB",sans-serif}
+#vz{position:absolute;inset:0;transform-origin:50% 32%}
+#bg{position:absolute;left:0;top:-140px;width:1080px;height:2060px;object-fit:cover}
+.cut{position:absolute;inset:0;overflow:hidden;z-index:5}
+.cut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cut .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,30,.55) 0%,rgba(5,10,30,0) 30%,rgba(5,10,30,0) 62%,rgba(5,10,30,.75) 100%)}
+#flash{position:absolute;inset:0;z-index:8;background:radial-gradient(circle at 50% 45%,rgba(255,230,120,1),rgba(255,180,0,.85) 60%,rgba(255,120,0,.7));opacity:0;pointer-events:none}
+.card{position:absolute;z-index:7}
+/* hook */
+#hook{left:70px;right:130px;top:250px}
+#hook .kick{display:inline-block;background:#E4002B;color:#fff;font:900 40px "IDB";letter-spacing:.06em;padding:10px 22px;border-radius:8px}
+#hook .h{margin-top:14px;font-size:66px !important;background:rgba(6,12,32,.92);border-left:12px solid #FFD400;border-radius:14px;padding:24px 30px;color:#fff;font:900 74px/1.02 "IDB";text-transform:uppercase}
+#hook .h .y{color:#FFD400}
+#hook .s{margin-top:12px;display:inline-block;background:#FFD400;color:#0b1430;font:800 36px "IDX";padding:10px 20px;border-radius:8px}
+/* top bar */
+#bar{left:70px;top:150px;display:flex;align-items:center;gap:14px}
+#bar .dot{width:22px;height:22px;border-radius:50%;background:#E4002B;box-shadow:0 0 0 6px rgba(228,0,43,.3)}
+#bar .t{background:rgba(6,12,32,.85);color:#fff;font:800 34px "IDX";letter-spacing:.14em;padding:12px 24px;border-radius:999px}
+#bar .t b{color:#FFD400}
+/* label on cutaway */
+.lab{left:70px;top:260px}
+.lab .p{display:inline-block;background:#E4002B;color:#fff;font:900 78px "IDB";padding:10px 28px;border-radius:12px;text-transform:uppercase}
+.lab .ref{margin-top:10px;color:#fff;font:600 28px "IS";opacity:.85;text-shadow:0 2px 8px #000}
+/* name plate */
+#nameB{left:70px;top:260px}
+#nameB .n{background:#FFD400;color:#0b1430;font:900 60px/1 "IDB";padding:16px 28px 12px;border-radius:12px 12px 12px 0}
+#nameB .r{display:inline-block;background:rgba(6,12,32,.92);color:#fff;font:700 38px "IB";padding:12px 26px;border-radius:0 12px 12px 12px;border-left:8px solid #FFD400}
+/* truth vs lies */
+#truth{left:70px;right:130px;top:250px}
+.row{display:flex;align-items:center;gap:22px;background:rgba(6,12,32,.9);border-radius:16px;padding:22px 28px;margin-bottom:16px;color:#fff;font:900 56px "IDB"}
+.ic{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 50px "IDB";flex:none}
+.ok .ic{background:#18B45B}.no .ic{background:#E4002B}
+.no{color:#FFB3B3}
+#stamp{position:absolute;left:50%;top:6px;font-size:70px !important;transform-origin:50% 50%;border:10px solid #E4002B;color:#E4002B;background:rgba(255,255,255,.92);font:900 84px "IDB";padding:6px 26px;border-radius:12px;letter-spacing:.04em;white-space:nowrap}
+/* chip */
+#cart{left:50%;top:270px}
+#cart .c{translate:-50% 0;display:inline-flex;gap:14px;align-items:center;background:rgba(6,12,32,.9);color:#fff;font:900 56px "IDB";padding:16px 32px;border-radius:999px;border:4px solid #FFD400;white-space:nowrap}
+/* quote */
+#quote{left:70px;right:130px;top:260px;text-align:center}
+#quote .q{display:inline-block;background:#FFD400;color:#0b1430;font:900 74px/1.02 "IDB";padding:24px 32px;border-radius:18px;text-transform:uppercase;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#quote .by{margin-top:14px;color:#fff;font:700 34px "IB";text-shadow:0 2px 10px #000}
+/* date */
+#date{left:70px;right:130px;top:250px;text-align:center}
+#date .k{display:inline-block;background:#E4002B;color:#fff;font:900 44px "IDB";letter-spacing:.08em;padding:10px 26px;border-radius:10px}
+#date .d1{margin-top:10px;color:#FFD400;font:900 150px/0.95 "IDB";text-shadow:0 8px 30px rgba(0,0,0,.6)}
+#date .d2{color:#fff;font:900 68px/1 "IDB";text-shadow:0 6px 24px rgba(0,0,0,.7)}
+#date .d3{margin-top:18px;display:inline-block;background:rgba(6,12,32,.9);color:#fff;font:800 40px/1.15 "IDX";padding:16px 26px;border-radius:14px}
+#date .d3 b{color:#FFD400}
+/* tricolor */
+#tri{left:0;top:0;width:1080px;height:36px}
+#tri div{position:absolute;left:0;width:1080px;transform-origin:0 50%}
+/* end */
+#end{inset:0;z-index:12}
+#end .bgd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,32,.55),rgba(6,12,32,.96) 55%)}
+#end .box{position:absolute;left:70px;right:130px;top:520px;text-align:center}
+#end .a{color:#FFD400;font:900 64px "IDB";letter-spacing:.04em}
+#end .b{color:#fff;font:900 150px/0.95 "IDB";margin:10px 0}
+#end .c{color:#fff;font:800 56px "IDX"}
+#end .cta{margin-top:60px;display:inline-block;background:#FFD400;color:#0b1430;font:900 54px "IDB";padding:24px 56px;border-radius:999px}
+#end .s{margin-top:24px;color:#fff;font:700 38px "IB";opacity:.85}
+#end .flag{margin:34px auto 0;width:420px;height:60px;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+/* captions */
+.cap{position:absolute;left:70px;right:130px;top:1240px;z-index:10;text-align:center}
+.capin{display:inline-block;font:900 84px/1.08 "IDB";color:#fff;letter-spacing:-.005em;
+ -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 0 #000,0 10px 30px rgba(0,0,0,.6)}
+.w{display:inline-block;margin:0 .13em}
+#prog{position:absolute;left:0;bottom:0;height:14px;width:1080px;z-index:11;transform-origin:0 50%;
+ background:linear-gradient(90deg,#FFD400 0 50%,#0038A8 50% 75%,#E4002B 75% 100%)}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="%%D%%" data-width="1080" data-height="1920" data-fps="30">
+  <div id="vz">
+    <video id="bg" class="clip" src="assets/base.mp4" playsinline data-has-audio="true" data-start="0" data-duration="%%D%%" data-track-index="1"></video>
+  </div>
+
+  <div id="cutA" class="clip cut" data-start="1.75" data-duration="3.5" data-track-index="2"><img id="imA" src="assets/img/1.jpg" style="object-position:40% 50%"><div class="shade"></div></div>
+  <div id="cutB" class="clip cut" data-start="7.0" data-duration="3.05" data-track-index="2"><img id="imB" src="assets/img/2.jpg" style="object-position:72% 40%"><div class="shade"></div></div>
+  <div id="cutC" class="clip cut" data-start="26.5" data-duration="6.5" data-track-index="2"><img id="imC" src="assets/img/3.jpg" style="object-position:62% 50%"><div class="shade"></div></div>
+  <div id="flash" class="clip" data-start="0" data-duration="%%D%%" data-track-index="3"></div>
+
+  <div id="hook" class="clip card" data-start="0.1" data-duration="5.15" data-track-index="4">
+    <div id="hk1" class="kick">● ÚLTIMA HORA</div>
+    <div id="hk2" class="h">Marchas este sábado en respaldo a <span class="y">Abelardo de la Espriella</span></div>
+    <div id="hk3" class="s">En medio de la confrontación política y digital</div>
+  </div>
+  <div id="labA" class="clip card lab" data-start="1.9" data-duration="3.3" data-track-index="5" style="top:840px" data-layout-allow-overlap><div id="laA" class="p">Las bodegas</div><div class="ref">Imagen de referencia</div></div>
+  <div id="bar" class="clip card" data-start="5.25" data-duration="40.6" data-track-index="4"><div class="dot"></div><div class="t">EL TÍO <b>EFRA</b> · OPINIÓN</div></div>
+  <div id="nameB" class="clip card" data-start="7.25" data-duration="2.75" data-track-index="5"><div id="nb1" class="n">ABELARDO DE LA ESPRIELLA</div><div id="nb2" class="r">"Nuestro presidente"</div></div>
+  <div id="truth" data-layout-allow-overlap class="clip card" data-start="10.05" data-duration="7.2" data-track-index="5">
+    <div id="tr1" class="row ok"><div class="ic">✔</div>LO QUE HACE</div>
+    <div id="tr2" class="row no"><div class="ic">✖</div>LO QUE INVENTAN</div>
+    <div style="position:relative;height:0"><div id="stamp">DESINFORMACIÓN</div></div>
+  </div>
+  <div id="cart" class="clip card" data-start="17.45" data-duration="1.8" data-track-index="5"><div id="ca1" class="c">📍 CARTAGENA</div></div>
+  <div id="quote" class="clip card" data-start="20.35" data-duration="3.2" data-track-index="5"><div id="qq" class="q">«Es lo que es, y punto»</div></div>
+  <div id="date" class="clip card" data-start="27.3" data-duration="5.7" data-track-index="5">
+    <div id="dk" class="k">¡NO SE LES OLVIDE!</div>
+    <div id="dd1" class="d1">SÁBADO</div>
+    <div id="dd2" class="d2">28 DE NOVIEMBRE</div>
+    <div id="dd3" class="d3">Marcha en respaldo a <b>Abelardo de la Espriella</b></div>
+  </div>
+  <div id="tri" class="clip card" data-start="41.4" data-duration="4.5" data-track-index="6">
+    <div id="t1" style="top:0;height:18px;background:#FFD400"></div><div id="t2" style="top:18px;height:9px;background:#0038A8"></div><div id="t3" style="top:27px;height:9px;background:#E4002B"></div>
+  </div>
+
+%%CAPS%%
+
+  <div id="end" class="clip card" data-start="45.9" data-duration="3.3" data-track-index="7">
+    <div id="eb" class="bgd"></div>
+    <div class="box">
+      <div id="e1" class="a">ESTE SÁBADO</div>
+      <div id="e2" class="b">28 NOV</div>
+      <div id="e3" class="c">¡Todos a marchar!</div>
+      <div id="e4" class="flag"><div style="flex:2;background:#FFD400"></div><div style="flex:1;background:#0038A8"></div><div style="flex:1;background:#E4002B"></div></div>
+      <div id="e5" class="cta">SÍGUEME Y COMPARTE</div>
+      <div id="e6" class="s">El Tío Efra</div>
+    </div>
+  </div>
+  <div id="prog" class="clip" data-start="0" data-duration="%%D%%" data-track-index="8"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const D = %%D%%;
+tl.fromTo("#prog",{scaleX:0},{scaleX:1,duration:D,ease:"none"},0);
+// camera on the face
+const cam=(t,s,d,e)=>tl.to("#vz",{scale:s,duration:d,ease:e||"power2.out"},t);
+tl.fromTo("#vz",{scale:1.22},{scale:1.0,duration:.7,ease:"power3.out"},0);
+tl.set("#vz",{scale:1.1},5.25); cam(5.25,1.0,1.6,"power1.inOut");
+tl.set("#vz",{scale:1.0},10.05); cam(10.05,1.08,7.2,"power1.inOut");
+cam(19.3,1.2,.3); cam(23.2,1.0,.4,"power2.inOut"); cam(23.7,1.07,2.6,"power1.inOut");
+tl.set("#vz",{scale:1.12},33.0); cam(33.0,1.0,.5,"power2.out");
+cam(37.5,1.18,.3); cam(40.6,1.24,.3); cam(41.4,1.05,.5,"power2.inOut"); cam(44.7,1.15,.3);
+// flash transitions
+const flash=t=>tl.fromTo("#flash",{opacity:0},{opacity:.75,duration:.07,ease:"none",yoyo:true,repeat:1},t-.07);
+[1.75,5.25,7.0,10.05,26.5,33.0,45.9].forEach(flash);
+// cutaways: whip-zoom in, Ken Burns
+const cut=(id,im,t,d,x0,x1)=>{
+  tl.fromTo(id,{scale:1.35,rotation:-2},{scale:1,rotation:0,duration:.35,ease:"power3.out"},t);
+  tl.fromTo(im,{scale:1.05,xPercent:x0},{scale:1.18,xPercent:x1,duration:d,ease:"none"},t);
+};
+cut("#cutA","#imA",1.75,3.5,0,-3); cut("#cutB","#imB",7.0,3.05,0,2); cut("#cutC","#imC",26.5,6.5,3,-3);
+// hook
+tl.fromTo("#hk1",{x:-300,opacity:0},{x:0,opacity:1,duration:.3,ease:"power3.out"},0.1);
+tl.fromTo("#hk2",{x:-80,opacity:0},{x:0,opacity:1,duration:.35,ease:"power3.out"},0.25);
+tl.fromTo("#hk3",{y:30,opacity:0},{y:0,opacity:1,duration:.3,ease:"power2.out"},0.55);
+tl.to("#hook",{y:-40,opacity:0,duration:.25,ease:"power2.in"},5.0);
+tl.fromTo("#laA",{scale:.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},1.9);
+tl.fromTo("#bar",{x:-60,opacity:0},{x:0,opacity:1,duration:.35,ease:"power2.out"},5.3);
+tl.fromTo("#nb1",{x:-500},{x:0,duration:.35,ease:"power3.out"},7.25);
+tl.fromTo("#nb2",{x:-500},{x:0,duration:.35,ease:"power3.out"},7.38);
+// truth
+tl.fromTo("#tr1",{x:-1100},{x:0,duration:.35,ease:"power3.out"},10.1);
+tl.fromTo("#tr2",{x:1100},{x:0,duration:.35,ease:"power3.out"},11.3);
+tl.fromTo("#stamp",{xPercent:-50,scale:3,rotation:-14,opacity:0},{xPercent:-50,scale:1,rotation:-8,opacity:1,duration:.22,ease:"power4.in"},13.4);
+tl.fromTo("#truth",{x:0},{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},13.62);
+tl.to("#truth",{opacity:0,y:-40,duration:.25,ease:"power2.in"},17.0);
+tl.fromTo("#ca1",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2)"},17.5);
+tl.fromTo("#qq",{scale:.5,rotation:-4,opacity:0},{scale:1,rotation:-2,opacity:1,duration:.3,ease:"back.out(2)"},20.4);
+// date
+tl.fromTo("#dk",{y:-60,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},27.3);
+tl.fromTo("#dd1",{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"power4.in"},27.4);
+tl.fromTo("#date",{y:0},{y:10,duration:.04,yoyo:true,repeat:5,ease:"none"},27.7);
+tl.fromTo("#dd2",{y:50,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},27.9);
+tl.fromTo("#dd3",{y:50,opacity:0},{y:0,opacity:1,duration:.3,ease:"power3.out"},28.4);
+// tricolor sweep on "Colombia"
+["#t1","#t2","#t3"].forEach((s,i)=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:.5,ease:"power3.out"},41.45+i*.08));
+// end card
+tl.fromTo("#eb",{opacity:0},{opacity:1,duration:.3},45.9);
+["#e1","#e2","#e3","#e4","#e5","#e6"].forEach((s,i)=>tl.fromTo(s,{y:60,opacity:0},{y:0,opacity:1,duration:.32,ease:"power3.out"},46.0+i*.12));
+tl.fromTo("#e5",{scale:1},{scale:1.07,duration:.35,yoyo:true,repeat:3,ease:"sine.inOut"},47.0);
+// captions
+%%CAPJS%%
+window.__timelines["main"] = tl;
+</script>
+</body></html>
