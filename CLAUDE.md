@@ -11,6 +11,9 @@ dated folder `AAAA-MM-DD-tema/` with the final MP4, screenshots (`momentos*.png`
 2. **Voice always present, no pauses.** Cut every pause > 0.12 s down to a ~0.10 s breath, speed up 1.08× (atempo,
    same pitch). Remove laughter, babbling, filler words, false starts and repetitions. Check by re-transcribing the cut:
    not a single word lost.
+2b. **No repeated words or phrases.** If the client repeats a subject or phrase in close succession (e.g. "los colombianos
+   nos preguntamos… porque los colombianos reclamamos"), cut the second one when the sentence still reads well ("porque
+   reclamamos"). Find the cut point by the energy dip and confirm by transcribing just the join.
 3. **Precise cuts**: by audio energy (not by Whisper timings, which stretch words). If there's an unexplained
    gap, transcribe that stretch on its own (it was a "jajaja" once).
 4. **Word-by-word subtitles**: uppercase, Inter Display Black 84 px, black outline, the word being spoken in
@@ -45,7 +48,8 @@ Everything runs in the cloud environment "El Tio Efra EDITOR" (HyperFrames, yt-d
 4. Re-transcribe `cut.mp4` → `words.json`; `herramientas/build3.py DIR` (style in `style3.css`) builds
    `public/index.html` (HyperFrames + GSAP) anchored to words, and `cues.json` for the effects. Base video with a
    3 s `tpad` for the closing card.
-5. `hyperframes check` (0 errors) → `hyperframes snapshot --at ...` and LOOK at every key moment (faces covered,
+5. Check that no subtitle has a duration ≤ 0 (Whisper gives words zero duration; `build3.py` already fixes it) and that
+   none overlap. `hyperframes check` (0 errors) → `hyperframes snapshot --at ...` and LOOK at every key moment (faces covered,
    photo crops, words stuck together) → `hyperframes render . --workers 4`.
 6. `herramientas/audio_synth.py DIR cues.json` → `music.wav` + `sfx.wav`; mix with sidechain (music −1 dB, ratio 4;
    sfx −8 dB), loudnorm −14, limiter; check blackdetect and ebur128.

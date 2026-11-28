@@ -19,6 +19,13 @@ for w in words:
         continue
     out.append(w)
 words = out
+# Whisper sometimes returns zero-length words (start == end == next start): give them room before the next word,
+# or the caption group ends up with duration 0 and HyperFrames keeps it on screen for the rest of the video.
+for i, w in enumerate(words):
+    if w["end"] - w["start"] < 0.06:
+        prev_end = words[i - 1]["end"] if i else 0.0
+        w["start"] = max(prev_end, w["start"] - 0.2)
+        w["end"] = max(w["end"], w["start"] + 0.1)
 
 def norm(s): return re.sub(r"[^a-zñ]", "", unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode())
 def at(word, after=0.0):
@@ -52,7 +59,7 @@ cap_html, cap_js = [], []
 for gi, g in enumerate(groups):
     st = max(0.0, g[0]["start"] - 0.04)
     nst = groups[gi + 1][0]["start"] - 0.04 if gi + 1 < len(groups) else SPEECH_END
-    en = min(nst, g[-1]["end"] + 0.5, SPEECH_END)
+    en = max(min(nst, g[-1]["end"] + 0.5, SPEECH_END), st + 0.15)
     spans = "".join(f'<span class="w" id="w{gi}_{k}">{html.escape(x["text"].upper())}</span>' for k, x in enumerate(g))
     cap_html.append(f'<div id="cap{gi}" class="clip cap" data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="9"><div class="capin" id="ci{gi}">{spans}</div></div>')
     cap_js.append(f'tl.fromTo("#ci{gi}",{{scale:.8,y:22,opacity:0}},{{scale:1,y:0,opacity:1,duration:.14,ease:"back.out(2)"}},{st:.3f});')
