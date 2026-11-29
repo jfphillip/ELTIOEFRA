@@ -7,7 +7,7 @@ entregamos y aprendemos. Responder al usuario en **español**. Cada video produc
 ## Al empezar cualquier tarea
 1. Leer `knowledge/INDEX.md` y solo los archivos que apliquen (siempre: preferencias del cliente, errores técnicos, flujo técnico si se edita).
 2. Buscar algo puntual: `python3 herramientas/kb.py buscar <palabras>`.
-3. Al terminar: `/learn` (registrar lo aprendido) y `python3 herramientas/kb.py validar`.
+3. Al terminar: ejecutar la skill `learn` por iniciativa propia y `python3 herramientas/kb.py validar`.
 
 ## Automático: el usuario NO escribe comandos
 Las skills de `.claude/skills/` se ejecutan solas según lo que pase. Nunca pedirle al usuario que escriba un comando.
