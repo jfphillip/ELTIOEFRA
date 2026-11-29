@@ -1,0 +1,31 @@
+---
+titulo: Flujo técnico de edición y parámetros verificados
+tipo: protocolo
+confianza: alta
+fuente: proyectos 2026-11-23 a 2026-11-28 (todos renderizados y medidos con herramientas/qa.py)
+actualizado: 2026-11-29
+---
+# Flujo técnico (lo que funciona hoy)
+
+1. **Ingesta**: copiar material a `scratchpad/vN/`; `ffprobe`; hoja de contacto (`fps=1/3,tile`). Las fotos del cliente van a `public/assets/img/`.
+2. **Audio limpio** (voz de móvil): `highpass=90, lowpass=12000, afftdn nf=-25, EQ 250 Hz −3 / 3.2 kHz +3, deesser,
+   acompressor thr −20 ratio 3, loudnorm −16`. Clip de radio/TV: solo highpass 80 + compresor suave + loudnorm −16.
+3. **Transcribir**: `herramientas/tx.py Systran/faster-whisper-medium audio16k.wav words.json` (offline: `HF_HUB_OFFLINE=1`).
+4. **Plan de cortes** `plan.json` → `herramientas/cutplan.py DIR`: corta por energía (umbral = ~p10+8 dB del clip; voz
+   móvil −36 dBFS, radio −34), pausas > 0.12 s → 0.10 s, velocidad 1.08×. Videos horizontales van como tarjeta sobre su propio fondo desenfocado.
+5. **Re-transcribir el corte** y comprobar que no se perdió ninguna palabra.
+6. **Composición** `herramientas/build3.py DIR` (HyperFrames + GSAP, estilo `style3.css`) anclada a palabras; genera `cues.json`.
+7. **Comprobar**: `hyperframes check` (0 errores) y `hyperframes snapshot --at ...` en cada momento clave; MIRAR caras tapadas, recortes de foto, palabras pegadas.
+8. **Render**: `hyperframes render . --workers 4` (52 s de 1080×1920 ≈ 2–3 min en este contenedor).
+9. **Audio final**: `herramientas/audio_synth.py DIR cues.json` → `herramientas/mezcla.py render music sfx out` (−14 LUFS, TP ≤ −1).
+10. **QA**: `herramientas/qa.py final.mp4 --index public/index.html --voz cut.mp4 --cortes` → sin FAIL.
+11. **Entrega**: carpeta fechada, commit + push, enviar MP4. Luego `/learn`.
+
+## Parámetros verificados
+| Parámetro | Valor | Evidencia |
+|---|---|---|
+| Subtítulos | 84 px Inter Display Black, borde 3 px, palabra activa #FFD400 escala 1.08, margen `.22em`, top 1240–1390 | con `.13em` las palabras se pegaban (snapshot 2026-11-27) |
+| Grupo de subtítulos | máx 3 palabras / 16 caracteres, corte en puntuación o pausa > 0.45 s | 0 solapes en QA |
+| Música bajo la voz | ~16 dB por debajo (−1 dB + sidechain ratio 4) | −23 dB sonaba inexistente (medido 2026-11-27) |
+| Velocidad | 1.08× | sin quejas de voz rara |
+| Mezcla | loudnorm TP −2 + alimiter 0.79 | antes TP −0.4 dBTP (FAIL de regla); ahora −2.0 (2026-11-29) |
