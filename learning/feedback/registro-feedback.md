@@ -17,3 +17,4 @@ actualizado: 2026-11-29
 | 2026-11-28 | usuario | quitar "los colombianos" repetido; "de resto el video está bien editado" | regla de repeticiones |
 | 2026-11-28 | usuario | misma estructura y mejorar con los errores que encuentres | este sistema |
 | 2026-11-29 | usuario | directiva maestra: sistema de aprendizaje continuo; el cliente quiere delegar todo | implementación inicial |
+| 2026-11-29 | usuario | "no quiero escribir edit, learn, analytics ni audit nunca": hacerlo automático | sección Automático + hook de inicio |

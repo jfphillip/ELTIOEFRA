@@ -9,19 +9,20 @@ entregamos y aprendemos. Responder al usuario en **español**. Cada video produc
 2. Buscar algo puntual: `python3 herramientas/kb.py buscar <palabras>`.
 3. Al terminar: `/learn` (registrar lo aprendido) y `python3 herramientas/kb.py validar`.
 
-## Comandos (skills en `.claude/skills/`)
-| Comando | Para qué |
+## Automático: el usuario NO escribe comandos
+Las skills de `.claude/skills/` se ejecutan solas según lo que pase. Nunca pedirle al usuario que escriba un comando.
+| Cuando… | Ejecutar solo |
 |---|---|
-| `/edit` | ciclo completo: investigar → planificar → crear → evaluar → criticar → mejorar → validar → aprender |
-| `/critique` | 5 críticos 0–100 con evidencia + `herramientas/qa.py` |
-| `/learn` | guardar aprendizajes con tipo, confianza, fuente y fecha |
-| `/research` | investigación competitiva acumulativa con fuentes |
-| `/ideas` | ideas puntuadas y criticadas, con guion para el cliente |
-| `/benchmark` | medir un video de referencia y compararlo con los nuestros |
-| `/experiment` | registrar y cerrar experimentos A/B |
-| `/analytics` | analizar estadísticas reales de publicaciones |
-| `/evolve` | mejorar scripts/skills con prueba, registro y reversión |
-| `/audit` | revisar herramientas, tests y salud del conocimiento |
+| empieza la sesión | el hook `herramientas/auditoria_inicio.py` ya hizo la auditoría: leer su reporte y arreglar lo que falle (`audit`) |
+| llega material del cliente (video, clip, fotos, nota de voz, enlace) | `edit` completo, que incluye `critique` y `learn` al final |
+| se renderiza cualquier versión | `critique` (con `herramientas/qa.py`) antes de entregar |
+| se entrega algo o el usuario/cliente da una nota, corrección o aprobación | `learn` (registro de feedback + regla si aplica) |
+| el usuario comparte vistas, retención, likes, seguidores, capturas de estadísticas | `analytics` |
+| llega un video de referencia o "algo así" | `benchmark` |
+| se prueba algo nuevo en una edición | `experiment` |
+| piden ideas, guiones o "qué publicamos" | `research` (si la investigación tiene > 30 días o no existe) y luego `ideas` |
+| un error se repite o la crítica encuentra un fallo sistemático | `evolve` |
+Al final de cada respuesta de entrega, decir en una línea qué se aprendió y dónde quedó guardado.
 
 ## Reglas del cliente que no se negocian (detalle y origen: `knowledge/user-preferences/cliente-tio-efra.md`)
 1. Hook ≤ 2 s: frase más fuerte + foto a pantalla completa + titular + golpe sonoro en 0.0 s.
