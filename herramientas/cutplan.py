@@ -1,5 +1,5 @@
 """Tight cut: pick source ranges, collapse every pause inside them, render one 1080x1920 base.
-usage: cutplan.py WORKDIR  (expects a.mp4 b.mp4 a_clean.wav b_clean.wav *_db.npy plan.json)
+usage: cutplan.py WORKDIR  (expects, per source letter X used in plan.json: X.mp4, X_clean.wav, X_clean_db.npy)
 plan.json: {"thr": {"a": -36, "b": -34}, "segments": [["a", s, e, "label"], ...], "speed": 1.08}
 """
 import json, sys, subprocess, numpy as np
@@ -25,24 +25,35 @@ json.dump(pieces, open(f"{W}/pieces.json", "w"))
 tot = sum(p[2] - p[1] for p in pieces)
 print(len(pieces), "pieces", round(tot, 2), "s ->", round(tot / plan["speed"], 2), "s after speed-up")
 
-na = sum(1 for p in pieces if p[0] == "a"); nb = len(pieces) - na
-fc = [
-    f"[0:v]hqdn3d=2:2:5:5,scale=1080:1920:flags=lanczos,eq=contrast=1.06:saturation=1.08:gamma=1.02,cas=0.5,format=yuv420p,split={max(na,1)}" + "".join(f"[va{k}]" for k in range(na)) + ";",
-    f"[1:v]fps=30,split=2[bb][bf];[bb]scale=-2:1920,crop=1080:1920,boxblur=24:2,eq=brightness=-0.18:saturation=0.7[bbg];"
-    f"[bf]scale=1040:-2:flags=lanczos,cas=0.4[bfg];[bbg][bfg]overlay=(W-w)/2:470,format=yuv420p,split={max(nb,1)}" + "".join(f"[vb{k}]" for k in range(nb)) + ";",
-    f"[2:a]asplit={max(na,1)}" + "".join(f"[aa{k}]" for k in range(na)) + ";",
-    f"[3:a]asplit={max(nb,1)}" + "".join(f"[ab{k}]" for k in range(nb)) + ";",
-]
-cat = ""; ka = kb = 0
+def is_portrait(path):
+    o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                        "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip().split(",")
+    return int(o[1]) >= int(o[0])
+
+# any number of sources: "a", "b", "c"... each needs SRC.mp4 + SRC_clean.wav (+ SRC_clean_db.npy for the cut)
+srcs = sorted({p[0] for p in pieces})
+count = {x: sum(1 for p in pieces if p[0] == x) for x in srcs}
+inputs, fc = [], []
+for k, x in enumerate(srcs):
+    inputs += ["-i", f"{W}/{x}.mp4"]
+for k, x in enumerate(srcs):
+    inputs += ["-i", f"{W}/{x}_clean.wav"]
+for k, x in enumerate(srcs):
+    n = count[x]; outs = "".join(f"[v{x}{j}]" for j in range(n))
+    if is_portrait(f"{W}/{x}.mp4"):   # selfie: full frame, cleaned and sharpened
+        fc.append(f"[{k}:v]fps=30,hqdn3d=2:2:5:5,scale=1080:1920:flags=lanczos,eq=contrast=1.06:saturation=1.08:gamma=1.02,cas=0.5,format=yuv420p,split={n}{outs};")
+    else:                              # landscape news clip: card over its own blurred background
+        fc.append(f"[{k}:v]fps=30,split=2[bb{x}][bf{x}];[bb{x}]scale=-2:1920,crop=1080:1920,boxblur=24:2,eq=brightness=-0.18:saturation=0.7[bbg{x}];"
+                  f"[bf{x}]scale=1040:-2:flags=lanczos,cas=0.4[bfg{x}];[bbg{x}][bfg{x}]overlay=(W-w)/2:470,format=yuv420p,split={n}{outs};")
+    fc.append(f"[{len(srcs) + k}:a]asplit={n}" + "".join(f"[a{x}{j}]" for j in range(n)) + ";")
+cat = ""; used = {x: 0 for x in srcs}
 for i, (src, s, e, _) in enumerate(pieces):
-    d = e - s; f = min(0.012, d / 4)
-    if src == "a": v, a = f"va{ka}", f"aa{ka}"; ka += 1
-    else: v, a = f"vb{kb}", f"ab{kb}"; kb += 1
-    fc.append(f"[{v}]trim={s}:{e},setpts=PTS-STARTPTS[v{i}];[{a}]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d={f},afade=t=out:st={d - f}:d={f}[x{i}];")
+    d = e - s; f = min(0.012, d / 4); j = used[src]; used[src] += 1
+    fc.append(f"[v{src}{j}]trim={s}:{e},setpts=PTS-STARTPTS[v{i}];[a{src}{j}]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d={f},afade=t=out:st={d - f}:d={f}[x{i}];")
     cat += f"[v{i}][x{i}]"
 sp = plan["speed"]
 fc.append(f"{cat}concat=n={len(pieces)}:v=1:a=1[vc][ac];[vc]setpts=PTS/{sp},fps=30[v];[ac]atempo={sp},aformat=channel_layouts=stereo[a]")
-cmd = ["ffmpeg", "-y", "-v", "error", "-i", f"{W}/a.mp4", "-i", f"{W}/b.mp4", "-i", f"{W}/a_clean.wav", "-i", f"{W}/b_clean.wav",
+cmd = ["ffmpeg", "-y", "-v", "error"] + inputs + [
        "-filter_complex", "".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "16", "-preset", "fast",
        "-g", "30", "-keyint_min", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
        "-colorspace", "bt709", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", f"{W}/cut.mp4"]

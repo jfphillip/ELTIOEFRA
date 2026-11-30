@@ -3,7 +3,7 @@ titulo: Errores técnicos encontrados y su arreglo
 tipo: registro
 confianza: alta
 fuente: incidentes reales en proyectos 2026-11-23 a 2026-11-29
-actualizado: 2026-11-29
+actualizado: 2026-11-30
 ---
 # Errores que ya nos pasaron (no repetir)
 
@@ -17,4 +17,9 @@ actualizado: 2026-11-29
 | 2026-11-27 | Recorte de foto mostrando la silla, no a las personas | `object-position` centrado en collage | elegir el `object-position` mirando el snapshot |
 | 2026-11-28 | Subtítulo "PORQUE" fantasma hasta el final | Whisper devolvió palabra de duración 0 → clip con `data-duration=0` | `build3.py` repara palabras de duración 0; `qa.py` lo detecta |
 | 2026-11-28 | Instagram no descarga | red del entorno | pedir el MP4 al usuario |
+| 2026-11-30 | Filas de lista asomando por el borde izquierdo antes de entrar (también en Lafaurie ✔→✖) | entraban desde x −900 px, insuficiente para filas de ~950 px | entrar desde x −1300 px |
+| 2026-11-30 | Subtítulos tapados por una tarjeta a pantalla completa | z-index de la tarjeta (15) > subtítulos (10) | tarjetas de pantalla completa con z-index ≤ 9 |
+| 2026-11-30 | "Los efectos casi no se oyen" (medición falsa) | restar voz a la mezcla final no sirve: loudnorm cambia la ganancia en el tiempo | medir cada efecto contra la voz ANTES de mezclar (ver flujo-tecnico) |
+| 2026-11-30 | YouTube no descarga | red del entorno (403) igual que Instagram | pedir el MP4; editar mientras tanto con el selfie |
+| 2026-11-30 | `cutplan.py` fallaba sin clip de noticia | asumía siempre a + b | ahora acepta cualquier número de fuentes |
 | 2026-11-29 | True peak −0.4 dBTP en 4 entregas (regla ≤ −1) | limitador por muestra + AAC crea picos entre muestras | `herramientas/mezcla.py` (TP −2, limiter 0.79), medido −2.0 dBTP |

@@ -3,7 +3,7 @@ titulo: Ritmo y densidad visual medidos en nuestras entregas
 tipo: observacion
 confianza: media
 fuente: herramientas/qa.py --cortes sobre las 5 entregas (2026-11-29); sin métricas de plataforma todavía
-actualizado: 2026-11-29
+actualizado: 2026-11-30
 ---
 # Ritmo medido (cortes duros detectados por `hyperframes measure cuts`)
 
@@ -14,11 +14,14 @@ actualizado: 2026-11-29
 | Bodegas v2 | 35.9 s | 13 | 3.62 | 9.9 s | 0 |
 | Lafaurie v1 | 52.6 s | 16 | 3.04 | 14.3 s (tarjeta de radio) | 0 |
 | Lafaurie v2 | 51.6 s | 15 | 2.90 | 14.3 s (tarjeta de radio) | 0 |
+| Colombia en alerta v1 | 38.8 s | 12 | 3.08 | 7.4 s | 0 |
 
 **Observación:** las notas del cliente pidieron más ritmo justo después de las entregas de 0–1.2 cortes/10 s; desde
 ~3 cortes/10 s solo hubo ajustes finos. Correlación, no causalidad: no hay métricas de retención.
 
-**Hipótesis (a probar):** el tramo de 14 s de la tarjeta de radio es el punto más débil del video Lafaurie: un único
+**Resultado E3 (2026-11-30):** cambiar el encuadre (1.0 ↔ 1.1, corte seco) al inicio de cada sección + una segunda foto bajó el plano más largo a 7.4 s sin agregar material. Técnica confirmada como herramienta; su efecto en retención sigue sin medir.
+
+**Hipótesis original:** el tramo de 14 s de la tarjeta de radio es el punto más débil del video Lafaurie: un único
 plano con solo sellos encima. Probar romperlo con fotos/cutaways cada 3–4 s.
 
 **Advertencia:** "plano más largo" mide cortes duros, no cambios de gráficos; un plano largo con gráficos activos no es

@@ -30,6 +30,6 @@ Validar tras editar: `python3 herramientas/kb.py validar`. Tipos: hecho · obser
 | [Historial de mejoras](../learning/improvement-log/registro-mejoras.md) | cambios del sistema, prueba y reversión |
 | [Experimentos](../learning/experiments/experimentos.md) | hipótesis A/B abiertas |
 | [Rúbrica de crítica](../learning/skill-evaluations/rubrica-critica.md) | cómo puntuar 0–100 |
-| [Crítica Lafaurie v2](../learning/skill-evaluations/2026-11-29-critica-lafaurie-v2.md) | primera evaluación real |
-| [Revisión Yina](../learning/project-reviews/2026-11-23-yina-garrido.md) · [Bodegas](../learning/project-reviews/2026-11-26-bodegas-marcha.md) · [Lafaurie](../learning/project-reviews/2026-11-27-lafaurie-cepeda.md) · [Carlos Suárez (abierto)](../learning/project-reviews/2026-11-28-carlos-suarez.md) | retrospectivas con QA medido |
+| [Crítica Lafaurie v2](../learning/skill-evaluations/2026-11-29-critica-lafaurie-v2.md) · [Crítica Colombia en alerta](../learning/skill-evaluations/2026-11-30-critica-colombia-en-alerta.md) | evaluaciones con evidencia |
+| [Revisión Yina](../learning/project-reviews/2026-11-23-yina-garrido.md) · [Bodegas](../learning/project-reviews/2026-11-26-bodegas-marcha.md) · [Lafaurie](../learning/project-reviews/2026-11-27-lafaurie-cepeda.md) · [Carlos Suárez (abierto)](../learning/project-reviews/2026-11-28-carlos-suarez.md) · [Colombia en alerta](../learning/project-reviews/2026-11-30-soldado-colombia-en-alerta.md) | retrospectivas con QA medido |
 | Métricas (`learning/performance-metrics/metricas.csv`) | vacío: sin estadísticas reales aún |

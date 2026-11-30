@@ -81,5 +81,36 @@ class Mezcla(unittest.TestCase):
             self.assertLessEqual(tp, -1.0)
 
 
+class Biblioteca(unittest.TestCase):
+    def test_sfx_biblioteca_coloca_los_efectos(self):
+        lib = "/opt/video-tools/hyperframes/skills/media-use/audio/assets/sfx"
+        if not os.path.isdir(lib): self.skipTest("biblioteca no instalada")
+        with tempfile.TemporaryDirectory() as d:
+            json.dump({"D": 4.0, "end_t": 3.0, "hit": [1.0], "pop": [2.5]}, open(os.path.join(d, "cues.json"), "w"))
+            r = sh(sys.executable, os.path.join(H, "sfx_biblioteca.py"), d, os.path.join(d, "cues.json"))
+            self.assertEqual(r.returncode, 0, r.stderr); self.assertIn("2 sonidos", r.stdout)
+            out = sh("ffmpeg", "-v", "error", "-i", os.path.join(d, "sfx.wav"), "-af", "silencedetect=n=-50dB:d=0.5", "-f", "null", "-").stderr
+            s = sh("ffmpeg", "-i", os.path.join(d, "sfx.wav"), "-af", "silencedetect=n=-50dB:d=0.5", "-f", "null", "-").stderr
+            starts = [float(x) for x in __import__("re").findall(r"silence_end: ([\d.]+)", s)]
+            self.assertTrue(any(abs(t - 1.0) < 0.05 for t in starts), starts)   # the hit lands on its cue
+
+
+class HFBase(unittest.TestCase):
+    def test_pagina_y_cues(self):
+        sys.path.insert(0, H)
+        from hf_base import Video
+        with tempfile.TemporaryDirectory() as d:
+            json.dump([{"text": "Hola", "start": 0.0, "end": 0.4}, {"text": "porque", "start": 0.5, "end": 0.5},
+                       {"text": "mundo.", "start": 0.5, "end": 0.9}], open(os.path.join(d, "words.json"), "w"))
+            json.dump({"x": [0.0, 1.0]}, open(os.path.join(d, "sections.json"), "w"))
+            v = Video(d); v.cutaway("c1", 0.1, 0.8, "p.jpg"); v.cam(0.5, 1.2); v.write()
+            html_ = open(os.path.join(d, "public", "index.html")).read()
+            cues = json.load(open(os.path.join(d, "cues.json")))
+            self.assertIn('window.__timelines["main"]', html_)
+            self.assertNotIn('data-duration="0.000"', html_)           # zero-length word repaired
+            self.assertEqual(len(cues["whoosh"]), 2); self.assertEqual(cues["thump"], [0.5])
+            self.assertEqual(cues["D"], 4.0)
+
+
 if __name__ == "__main__":
     unittest.main()

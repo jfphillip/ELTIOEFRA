@@ -3,7 +3,7 @@ titulo: Registro cronológico de notas del cliente y del usuario
 tipo: registro
 confianza: alta
 fuente: mensajes en las conversaciones de edición
-actualizado: 2026-11-29
+actualizado: 2026-11-30
 ---
 # Feedback (literal o casi literal)
 | Fecha | Quién | Nota | Acción |
@@ -18,3 +18,4 @@ actualizado: 2026-11-29
 | 2026-11-28 | usuario | misma estructura y mejorar con los errores que encuentres | este sistema |
 | 2026-11-29 | usuario | directiva maestra: sistema de aprendizaje continuo; el cliente quiere delegar todo | implementación inicial |
 | 2026-11-29 | usuario | "no quiero escribir edit, learn, analytics ni audit nunca": hacerlo automático | sección Automático + hook de inicio |
+| 2026-11-30 | cliente | "COLOMBIA EN ALERTA / LA VIOLENCIA NO DA TREGUA"; Cabo primero José Cristóbal Quemba Benavides, fallecimiento confirmado por el Ejército; ver foto oficial de La FM; noticia en YouTube | video Colombia en alerta |

@@ -3,7 +3,7 @@ titulo: Estructuras narrativas para el cliente
 tipo: observacion
 confianza: media
 fuente: entregas 2026-11-26 y 2026-11-27 (aceptadas)
-actualizado: 2026-11-29
+actualizado: 2026-11-30
 ---
 # Estructuras que ya usamos
 
@@ -16,6 +16,9 @@ sellos en las frases clave 4. Remate del cliente (✔→✖ de valores, pregunta
 
 ## C. Respaldo a una persona (Yina, 37 s)
 Encabezado fijo + rótulo de nombre + 2 mensajes clave + hashtag/CTA. Estructura más débil (sin cortes, sin hook): no repetir tal cual.
+
+## E. Opinión + homenaje (Colombia en alerta, 39 s)
+1. Titular de alerta sobre foto con la frase de apertura 2. Ruta de hechos (PRIMERO/AHORA) 3. Tarjeta "EN MEMORIA" (tono distinto: sin golpes, música baja, datos solo de fuente oficial) 4. Postura del cliente (sello, frases grandes) 5. Lista ✖ de lo que se combate 6. Cierre COMENTA. Sin validar con métricas.
 
 ## D. Presentación de un tercero (Carlos Suárez, pendiente)
 Intro del cliente ("lo importante es el mensaje de…") → video del tercero como "LA NOTICIA" → titular. Sin validar.
