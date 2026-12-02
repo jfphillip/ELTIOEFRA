@@ -30,7 +30,8 @@ def main():
     r = np.sqrt((a[:n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-9
     db = 20 * np.log10(r / 32768); np.save(f"{pre}_clean_db.npy", db)
     p = np.percentile(db, [10, 50])
-    print(f"{pre}_clean.wav listo | piso de ruido p10 {p[0]:.1f} dB, mediana {p[1]:.1f} dB -> umbral sugerido para plan.json: {round(p[0] + 10)}")
+    thr = -34 if "--radio" in sys.argv else -36   # thresholds used in every delivery so far (cutplan "thr")
+    print(f"{pre}_clean.wav listo | piso de ruido p10 {p[0]:.1f} dB, mediana {p[1]:.1f} dB | umbral para plan.json: {thr}")
 
 
 if __name__ == "__main__":
