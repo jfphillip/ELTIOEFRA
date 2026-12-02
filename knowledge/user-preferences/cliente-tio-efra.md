@@ -3,7 +3,7 @@ titulo: Preferencias y reglas del cliente El Tío Efra
 tipo: preferencia
 confianza: alta
 fuente: notas del cliente y del usuario (editor) 2026-11-23 a 2026-11-28, ver learning/feedback/registro-feedback.md
-actualizado: 2026-11-29
+actualizado: 2026-12-02
 ---
 # Cliente: El Tío Efra
 
@@ -28,6 +28,10 @@ noticia dicen.
 | 7 | Música de drama | usuario 2026-11-26 |
 | 8 | Imágenes más profesionales, voz más nítida | cliente 2026-11-23 |
 | 9 | Si manda una noticia, "sacar la noticia": titular tipo noticiero con lo esencial | cliente 2026-11-26 y 2026-11-28 |
+
+## Imágenes cuando el cliente no manda
+- El usuario autoriza usar stock o imágenes relacionadas (2026-12-02). Usar solo licencias de uso comercial (Wikimedia Commons vía `herramientas/commons.py`); **no Google Imágenes** (derechos de autor). Créditos CC BY/BY-SA en `creditos.txt` para la descripción.
+- No usar imágenes de documentos/personas ajenas al caso presentadas como si fueran del caso.
 
 ## Aprobado explícitamente
 - Lafaurie–Cepeda v1: "de resto el video está bien editado" (usuario 2026-11-28). Es la referencia de estilo vigente.

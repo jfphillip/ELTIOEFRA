@@ -10,6 +10,7 @@
 | `audio_synth.py` | música dramática y SFX sintetizados en los cues | `audio_synth.py DIR cues.json` |
 | `mezcla.py` | mezcla final −14 LUFS, true peak ≤ −1 dBTP garantizado; `--calma T0,T1` baja la música | `mezcla.py render.mp4 music.wav sfx.wav final.mp4` |
 | `qa.py` | control de calidad objetivo (loudness, TP, negros, congelados, pausas, subtítulos, cortes) → `QA.md` | `qa.py final.mp4 --index public/index.html --voz cut.mp4 --cortes` |
+| `commons.py` | imágenes de Wikimedia Commons con licencia comercial + autor/licencia en JSON | `commons.py buscar "Casa de Nariño"` · `commons.py bajar "File:X.jpg" out.jpg` |
 | `kb.py` | buscar / listar / validar la base de conocimiento | `kb.py buscar hook` · `kb.py validar` |
 
 Tests: `python3 -m unittest discover herramientas/tests` (usan medios sintéticos generados con ffmpeg).

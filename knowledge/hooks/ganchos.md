@@ -3,7 +3,7 @@ titulo: Ganchos usados y su estado
 tipo: hipotesis
 confianza: baja
 fuente: decisiones propias + nota del usuario 2026-11-27; sin métricas de retención
-actualizado: 2026-11-29
+actualizado: 2026-12-02
 ---
 # Ganchos
 
@@ -12,6 +12,8 @@ actualizado: 2026-11-29
 | Yina | Encabezado fijo "TODO MI RESPALDO A YINA GARRIDO" sobre selfie | 0 s visual, voz sin cortar | el usuario pidió después hooks más rápidos |
 | Bodegas | "ÚLTIMA HORA: Marchas este sábado…" + punch-in, voz desde el inicio del original | ~0.3 s | aceptado |
 | Lafaurie | Flash-forward: la frase más fuerte ("¿será que nos quieren meter los dedos a la boca?") sobre la foto polémica + titular "POLÉMICA" | 0 s | aprobado ("bien editado") |
+
+| Sexo, poder y contratos | Se quitó la intro de relleno; palabras gigantes "SEXO, / PODER / Y CONTRATOS" con golpe en cada palabra sobre el palacio de noche | 0 s | sin feedback aún |
 
 **Patrón vigente (preferencia confirmada):** frase más fuerte en ≤ 2 s + foto a pantalla completa + titular + golpe sonoro en 0.0 s.
 

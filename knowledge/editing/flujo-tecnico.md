@@ -3,11 +3,13 @@ titulo: Flujo técnico de edición y parámetros verificados
 tipo: protocolo
 confianza: alta
 fuente: proyectos 2026-11-23 a 2026-11-28 (todos renderizados y medidos con herramientas/qa.py)
-actualizado: 2026-11-30
+actualizado: 2026-12-02
 ---
 # Flujo técnico (lo que funciona hoy)
 
 1. **Ingesta**: copiar material a `scratchpad/vN/`; `ffprobe`; hoja de contacto (`fps=1/3,tile`). Las fotos del cliente van a `public/assets/img/`.
+1b. **Sin imágenes del cliente**: `herramientas/commons.py buscar "<tema>"` → `bajar "File:..." img.jpg` (licencia y autor en `img.jpg.json`); juntar créditos en `creditos.txt`.
+1c. **Hook**: si el video abre con relleno ("Escuchen colombianos…"), empezar en la frase fuerte; con palabras gigantes en el hook, ocultar subtítulos ahí (`no_caps`).
 2. **Audio limpio** (voz de móvil): `highpass=90, lowpass=12000, afftdn nf=-25, EQ 250 Hz −3 / 3.2 kHz +3, deesser,
    acompressor thr −20 ratio 3, loudnorm −16`. Clip de radio/TV: solo highpass 80 + compresor suave + loudnorm −16.
 3. **Transcribir**: `herramientas/tx.py Systran/faster-whisper-medium audio16k.wav words.json` (offline: `HF_HUB_OFFLINE=1`).

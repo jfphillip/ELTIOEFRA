@@ -80,8 +80,10 @@ class Video:
         if scale > 1.05 and dur <= 0.3: self.sfx("thump", t)
 
     # ---------- captions ----------
-    def _captions(self):
-        words, groups, cur = self.words, [], []
+    def _captions(self, skip=()):
+        """skip: [(t0, t1)] windows where big on-screen words already say what is spoken (no duplicate captions)."""
+        words = [w for w in self.words if not any(a - 1e-3 <= w["start"] < b for a, b in skip)]
+        groups, cur = [], []
         for i, w in enumerate(words):
             cur.append(w); nxt = words[i + 1] if i + 1 < len(words) else None
             nl = sum(len(x["text"]) + 1 for x in cur) + (len(nxt["text"]) if nxt else 0)
@@ -91,6 +93,7 @@ class Video:
         for gi, g in enumerate(groups):
             st = max(0.0, g[0]["start"] - 0.04)
             nst = groups[gi + 1][0]["start"] - 0.04 if gi + 1 < len(groups) else self.speech_end
+            nst = min([nst] + [a for a, b in skip if a > g[-1]["start"]])
             en = max(min(nst, g[-1]["end"] + 0.5, self.speech_end), st + 0.15)
             spans = "".join(f'<span class="w" id="w{gi}_{k}">{html.escape(x["text"].upper())}</span>' for k, x in enumerate(g))
             H.append(f'<div id="cap{gi}" class="clip cap" data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="9"><div class="capin" id="ci{gi}">{spans}</div></div>')
@@ -102,9 +105,9 @@ class Video:
         return H, J, len(groups)
 
     # ---------- output ----------
-    def write(self, build_t=None):
+    def write(self, build_t=None, no_caps=()):
         D, SE = self.D, self.speech_end
-        caps, capjs, n = self._captions()
+        caps, capjs, n = self._captions(no_caps)
         base_js = [
             f'tl.fromTo("#prog",{{scaleX:0}},{{scaleX:1,duration:{D},ease:"none"}},0);',
             'const cam=(t,s,d,e)=>tl.to("#vz",{scale:s,duration:d,ease:e||"power2.out"},t);',
