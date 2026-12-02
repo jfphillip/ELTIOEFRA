@@ -22,3 +22,4 @@ actualizado: 2026-12-02
 | 2026-12-02 | usuario | el cliente no mandó referencias ni imágenes: usar stock o imágenes relacionadas si se puede, si no dejarlo tal cual | Wikimedia Commons |
 | 2026-12-02 | usuario | "Es sexo, no sexto" | corrección de subtítulos (Whisper oye "sexto") |
 | 2026-12-02 | cliente | le gustó el video; "se repite dos veces la Casa de Nariño"; "su voz suena con mucho brillo" | v2: repetición cortada, nueva EQ de voz (voz.py) |
+| 2026-12-02 | usuario | "Edítalo, agrégale fotos o videos que encuentres de la noticia" | Parte 2 con Wikimedia Commons + gráfico de billetes |

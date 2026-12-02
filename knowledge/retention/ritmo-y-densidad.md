@@ -16,6 +16,8 @@ actualizado: 2026-12-02
 | Lafaurie v2 | 51.6 s | 15 | 2.90 | 14.3 s (tarjeta de radio) | 0 |
 | Colombia en alerta v1 | 38.8 s | 12 | 3.08 | 7.4 s | 0 |
 | Sexo, poder y contratos v1 | 21.9 s | 9 | 4.09 | 3.8 s | 0 |
+| Sexo, poder y contratos v2 | 18.8 s | 9 | 4.76 | 3.8 s | 0 |
+| Parte 2 Procuraduría v1 | 34.6 s | 17 | 4.91 | 6.7 s | 0 |
 
 **Observación:** las notas del cliente pidieron más ritmo justo después de las entregas de 0–1.2 cortes/10 s; desde
 ~3 cortes/10 s solo hubo ajustes finos. Correlación, no causalidad: no hay métricas de retención.
