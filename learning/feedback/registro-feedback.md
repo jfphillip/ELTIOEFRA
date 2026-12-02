@@ -21,3 +21,4 @@ actualizado: 2026-12-02
 | 2026-11-30 | cliente | "COLOMBIA EN ALERTA / LA VIOLENCIA NO DA TREGUA"; Cabo primero José Cristóbal Quemba Benavides, fallecimiento confirmado por el Ejército; ver foto oficial de La FM; noticia en YouTube | video Colombia en alerta |
 | 2026-12-02 | usuario | el cliente no mandó referencias ni imágenes: usar stock o imágenes relacionadas si se puede, si no dejarlo tal cual | Wikimedia Commons |
 | 2026-12-02 | usuario | "Es sexo, no sexto" | corrección de subtítulos (Whisper oye "sexto") |
+| 2026-12-02 | cliente | le gustó el video; "se repite dos veces la Casa de Nariño"; "su voz suena con mucho brillo" | v2: repetición cortada, nueva EQ de voz (voz.py) |

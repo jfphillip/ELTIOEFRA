@@ -17,6 +17,9 @@ actualizado: 2026-12-02
 | 2026-11-27 | Recorte de foto mostrando la silla, no a las personas | `object-position` centrado en collage | elegir el `object-position` mirando el snapshot |
 | 2026-11-28 | Subtítulo "PORQUE" fantasma hasta el final | Whisper devolvió palabra de duración 0 → clip con `data-duration=0` | `build3.py` repara palabras de duración 0; `qa.py` lo detecta |
 | 2026-11-28 | Instagram no descarga | red del entorno | pedir el MP4 al usuario |
+| 2026-12-02 | Voz "con mucho brillo" en todas las entregas hasta v1 de Sexo, poder y contratos | EQ +3 dB a 3.2 kHz y −3 dB a 250 Hz: +4.6 dB de agudos sobre la voz original (medido) | `herramientas/voz.py` con EQ cálida; medir bandas 4–8 / 8–16 kHz contra la voz cruda |
+| 2026-12-02 | Mantuve una repetición "retórica" y al cliente le molestó | la regla 2b tenía una excepción que el cliente no comparte | sin excepciones: cortar la repetición; si el final queda cojo, que lo cierre el gráfico/sello |
+| 2026-12-02 | Whisper omitió la primera frase del corte | Whisper a veces se salta el inicio de un archivo | transcribir los primeros ~7 s por separado y unir |
 | 2026-12-02 | Wikimedia 429 al bajar originales; luego 403 del proxy en miniaturas | Wikimedia exige miniaturas en anchos estándar (thumb.wikimedia.org) y un User-Agent descriptivo | `commons.py` usa miniaturas 1280 px, UA propio y reintentos; hosts commons/upload/thumb.wikimedia.org permitidos |
 | 2026-12-02 | Subtítulos repiten las palabras gigantes del hook | dos textos iguales en pantalla | `Video.write(no_caps=[(t0,t1)])` |
 | 2026-11-30 | Filas de lista asomando por el borde izquierdo antes de entrar (también en Lafaurie ✔→✖) | entraban desde x −900 px, insuficiente para filas de ~950 px | entrar desde x −1300 px |

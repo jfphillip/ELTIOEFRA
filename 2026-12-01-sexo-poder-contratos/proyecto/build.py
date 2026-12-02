@@ -1,4 +1,4 @@
-"""Sexo, poder y contratos — Casa de Nariño (2026-12-01). Built on herramientas/hf_base.py; images from Wikimedia Commons."""
+"""Sexo, poder y contratos — Casa de Nariño (2026-12-01). v2: sin la 2.ª "en eso se convirtió la Casa de Nariño". Built on herramientas/hf_base.py; images from Wikimedia Commons."""
 import sys
 sys.path.insert(0, "/home/user/ELTIOEFRA/herramientas")
 from hf_base import Video
@@ -21,12 +21,12 @@ CSS = '''
 #len{left:0;right:0;top:0;bottom:0}
 #len .stamp{top:300px;font-size:100px}
 '''
-v = Video(W, fixes={"sexto": "Sexo", "contrato,": "contratos,", "lenosidio": "lenocinio", "fiscalía,": "Fiscalía,", "casa": "Casa"}, extra_css=CSS)
+v = Video(W, fixes={"sexto": "Sexo", "contrato,": "contratos,", "contrato": "contratos,", "Petro": "Petro,", "lenosidio": "lenocinio", "fiscalía,": "Fiscalía,", "casa": "Casa"}, extra_css=CSS)
 SE, at = v.speech_end, v.at
 t_sexo, t_poder, t_contr = at("Sexo"), at("poder"), at("contratos")
 t_en1, t_gob, t_aqui = at("en"), at("gobierno"), at("aquí")
-t_ante, t_pers, t_grab, t_en2 = at("ante"), at("personas"), at("grabaciones"), at("en", at("grabaciones"))
-t_nar2, t_len = at("Nariño", t_en2), at("lenocinio")
+t_ante, t_pers, t_grab = at("ante"), at("personas"), at("grabaciones")
+t_len = at("lenocinio")
 
 # HOOK: night palace + SEXO / PODER / CONTRATOS slamming on each word
 v.el(v.clip("cutH", 0.0, t_en1, '<img id="imcutH" src="assets/img/noche.jpg" style="object-position:50% 50%"><div class="shade"></div>', "cut", 2))
@@ -64,13 +64,12 @@ v.js(f'tl.set("#vz",{{scale:1.1}},{t_pers - 0.05:.3f});')
 v.el(v.clip("inv", t_pers - 0.05, t_grab - 0.1, '<div id="iq" class="q">PERSONAS INVOLUCRADAS</div>', "card", 5))
 v.js(f'tl.fromTo("#iq",{{scale:.5,rotation:-4,opacity:0}},{{scale:1,rotation:-2,opacity:1,duration:.22,ease:"back.out(2)"}},{t_pers - 0.05:.3f});'); v.sfx("pop", t_pers - 0.05)
 # grabaciones
-v.cutaway("cutG", t_grab - 0.1, t_en2 - 0.05, "grabadora.jpg", pos="50% 50%", x0=0, x1=0)
-v.el(v.clip("rec", t_grab - 0.05, t_en2 - 0.05, '<div class="r"><div class="dot" id="rd"></div>GRABACIONES</div>', "card", 5))
+v.cutaway("cutG", t_grab - 0.1, t_len - 0.05, "grabadora.jpg", pos="50% 50%", x0=0, x1=0)
+v.el(v.clip("rec", t_grab - 0.05, t_len - 0.05, '<div class="r"><div class="dot" id="rd"></div>GRABACIONES</div>', "card", 5))
 v.js(f'tl.fromTo("#rec",{{x:-700}},{{x:0,duration:.22,ease:"power3.out"}},{t_grab - 0.05:.3f});tl.fromTo("#rd",{{opacity:1}},{{opacity:.15,duration:.25,yoyo:true,repeat:3,ease:"none"}},{t_grab + 0.2:.3f});')
 v.sfx("buzz", t_grab)
-# close on the face: back to 1.0, punch on Nariño, LENOCINIO PURO stamp
-v.js(f'tl.set("#vz",{{scale:1.0}},{t_en2 - 0.05:.3f});')
-v.cam(t_nar2, 1.14)
+# close on the face: back to 1.0, LENOCINIO PURO stamp
+v.js(f'tl.set("#vz",{{scale:1.0}},{t_len - 0.05:.3f});')
 v.el(v.clip("len", t_len - 0.05, SE, '<div id="lp" class="stamp">«LENOCINIO PURO»</div>', "card", 6))
 v.js(f'tl.fromTo("#lp",{{xPercent:-50,scale:3,rotation:-14,opacity:0}},{{xPercent:-50,scale:1,rotation:-6,opacity:1,duration:.2,ease:"power4.in"}},{t_len - 0.05:.3f});'); v.sfx("hit", t_len - 0.05)
 v.js(f'tl.fromTo("#len",{{x:0}},{{x:12,duration:.035,yoyo:true,repeat:5,ease:"none"}},{t_len + 0.15:.3f});')

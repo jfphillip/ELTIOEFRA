@@ -3,7 +3,7 @@ titulo: Estructuras narrativas para el cliente
 tipo: observacion
 confianza: media
 fuente: entregas 2026-11-26 y 2026-11-27 (aceptadas)
-actualizado: 2026-11-30
+actualizado: 2026-12-02
 ---
 # Estructuras que ya usamos
 

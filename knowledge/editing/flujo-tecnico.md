@@ -10,12 +10,12 @@ actualizado: 2026-12-02
 1. **Ingesta**: copiar material a `scratchpad/vN/`; `ffprobe`; hoja de contacto (`fps=1/3,tile`). Las fotos del cliente van a `public/assets/img/`.
 1b. **Sin imágenes del cliente**: `herramientas/commons.py buscar "<tema>"` → `bajar "File:..." img.jpg` (licencia y autor en `img.jpg.json`); juntar créditos en `creditos.txt`.
 1c. **Hook**: si el video abre con relleno ("Escuchen colombianos…"), empezar en la frase fuerte; con palabras gigantes en el hook, ocultar subtítulos ahí (`no_caps`).
-2. **Audio limpio** (voz de móvil): `highpass=90, lowpass=12000, afftdn nf=-25, EQ 250 Hz −3 / 3.2 kHz +3, deesser,
-   acompressor thr −20 ratio 3, loudnorm −16`. Clip de radio/TV: solo highpass 80 + compresor suave + loudnorm −16.
+2. **Audio limpio**: `herramientas/voz.py a.mp4 a` (voz del cliente) y `voz.py b.mp4 b --radio` (clips de noticia) → `X_clean.wav` + `X_clean_db.npy` + umbral sugerido.
+   EQ vigente (2026-12-02): SIN realce de presencia, high-shelf −4 dB desde 6 kHz, +1.5 dB a 220 Hz, de-esser 0.4. La EQ anterior (+3 dB a 3.2 kHz) daba +4.6 dB de agudos: el cliente dijo "mucho brillo".
 3. **Transcribir**: `herramientas/tx.py Systran/faster-whisper-medium audio16k.wav words.json` (offline: `HF_HUB_OFFLINE=1`).
 4. **Plan de cortes** `plan.json` → `herramientas/cutplan.py DIR`: corta por energía (umbral = ~p10+8 dB del clip; voz
    móvil −36 dBFS, radio −34), pausas > 0.12 s → 0.10 s, velocidad 1.08×. Videos horizontales van como tarjeta sobre su propio fondo desenfocado.
-5. **Re-transcribir el corte** y comprobar que no se perdió ninguna palabra.
+5. **Re-transcribir el corte** (si Whisper se salta la primera frase, transcribir los primeros ~7 s aparte y unir) y comprobar que no se perdió ninguna palabra.
 6. **Composición**: script del proyecto sobre `herramientas/hf_base.py` (subtítulos, anclas, cutaways, flash, cámara, cues; ver `2026-11-30-soldado-colombia-en-alerta/proyecto/build.py`). `build3.py` queda como ejemplo de la estructura A. Antes: (HyperFrames + GSAP, estilo `style3.css`) anclada a palabras; genera `cues.json`.
 7. **Comprobar**: `hyperframes check` (0 errores) y `hyperframes snapshot --at ...` en cada momento clave; MIRAR caras tapadas, recortes de foto, palabras pegadas.
 8. **Render**: `hyperframes render . --workers 4` (52 s de 1080×1920 ≈ 2–3 min en este contenedor).

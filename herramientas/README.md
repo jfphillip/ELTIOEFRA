@@ -2,6 +2,7 @@
 
 | Script | Hace | Uso |
 |---|---|---|
+| `voz.py` | limpia la voz (EQ cálida vigente) → `X_clean.wav` + envolvente `X_clean_db.npy` + umbral sugerido | `voz.py a.mp4 a` · `voz.py b.mp4 b --radio` |
 | `tx.py` | transcripción por palabra (faster-whisper) | `HF_HUB_OFFLINE=1 python3 -I tx.py Systran/faster-whisper-medium audio16k.wav words.json` |
 | `cutplan.py` | corte por energía sin pausas, 1.08×, tarjeta para clips horizontales → `cut.mp4`, `sections.json` | `cutplan.py DIR` (por cada fuente X del plan: `X.mp4`, `X_clean.wav`, `X_clean_db.npy`; + `plan.json`) |
 | `build3.py` + `style3.css` | página HyperFrames anclada a palabras + `cues.json` (estructura A: opinión + noticia) | `build3.py DIR` |

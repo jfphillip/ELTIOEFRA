@@ -27,6 +27,8 @@ noticia dicen.
 | 6 | Efecto de sonido en cada cambio de imagen/título/efecto | usuario 2026-11-26 |
 | 7 | Música de drama | usuario 2026-11-26 |
 | 8 | Imágenes más profesionales, voz más nítida | cliente 2026-11-23 |
+| 10 | Voz natural, **sin brillo**: no realzar agudos (EQ en `herramientas/voz.py`) | cliente 2026-12-02 "su voz suena con mucho brillo" |
+| 11 | Ni siquiera repeticiones retóricas: "la Casa de Nariño" dos veces también molestó | cliente 2026-12-02 |
 | 9 | Si manda una noticia, "sacar la noticia": titular tipo noticiero con lo esencial | cliente 2026-11-26 y 2026-11-28 |
 
 ## Imágenes cuando el cliente no manda
@@ -34,6 +36,7 @@ noticia dicen.
 - No usar imágenes de documentos/personas ajenas al caso presentadas como si fueran del caso.
 
 ## Aprobado explícitamente
+- Sexo, poder y contratos v1: "le gustó el video" (cliente 2026-12-02), con dos correcciones (repetición y brillo de voz) → v2.
 - Lafaurie–Cepeda v1: "de resto el video está bien editado" (usuario 2026-11-28). Es la referencia de estilo vigente.
 
 ## Pendiente de confirmar
