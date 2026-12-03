@@ -3,7 +3,7 @@ titulo: Preferencias y reglas del cliente El Tío Efra
 tipo: preferencia
 confianza: alta
 fuente: notas del cliente y del usuario (editor) 2026-11-23 a 2026-11-28, ver learning/feedback/registro-feedback.md
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 # Cliente: El Tío Efra
 
@@ -34,6 +34,9 @@ noticia dicen.
 ## Imágenes cuando el cliente no manda
 - El usuario autoriza usar stock o imágenes relacionadas (2026-12-02). Usar solo licencias de uso comercial (Wikimedia Commons vía `herramientas/commons.py`); **no Google Imágenes** (derechos de autor). Créditos CC BY/BY-SA en `creditos.txt` para la descripción.
 - No usar imágenes de documentos/personas ajenas al caso presentadas como si fueran del caso.
+- No usar fotos de niños reales identificables para ilustrar un argumento político (paisaje en su lugar).
+- Si una foto no muestra exactamente lo que dice el rótulo (p. ej. reunión donde solo sale una persona), rotular con fecha y fuente ("Casa de Nariño, nov. 2023 · Foto: Presidencia").
+- Videos de la noticia: Commons no los tiene y medios/YouTube están bloqueados → pedir el MP4 si el cliente lo tiene; si no, fotos + gráficos animados (contadores, lluvia de billetes).
 
 ## Aprobado explícitamente
 - Sexo, poder y contratos v1: "le gustó el video" (cliente 2026-12-02), con dos correcciones (repetición y brillo de voz) → v2.

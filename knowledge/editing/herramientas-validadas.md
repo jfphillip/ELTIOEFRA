@@ -3,7 +3,7 @@ titulo: Herramientas disponibles y capacidades comprobadas
 tipo: hecho
 confianza: alta
 fuente: pruebas en el entorno "El Tio Efra EDITOR" 2026-11-25 a 2026-11-29
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 # Herramientas (probadas, no supuestas)
 
@@ -20,5 +20,5 @@ actualizado: 2026-12-02
 | Remotion CLI | instalado, sin usar | — |
 | video-use | instalado | requiere ElevenLabs → **prohibido por el usuario** |
 | ElevenLabs | NO USAR | instrucción del usuario 2026-11-26 |
-| `herramientas/commons.py` (Wikimedia Commons) | OK desde 2026-12-02 | buscar/bajar imágenes con licencia comercial (CC0, PD, CC BY, CC BY-SA) + JSON de autor y licencia |
+| `herramientas/commons.py` (Wikimedia Commons) | OK desde 2026-12-02 (videos: `filetype:video` funciona pero no hay noticias; ráfagas → 429, esperar ~20 s) | buscar/bajar imágenes con licencia comercial (CC0, PD, CC BY, CC BY-SA) + JSON de autor y licencia |
 | Red | Hugging Face + Wikimedia (commons, upload, thumb) permitidos; Hugging Face (huggingface.co, cdn-lfs.hf.co, cas-bridge/cas-server.xethub.hf.co, us.aws.cdn.hf.co) | resto: solo gestores de paquetes |
