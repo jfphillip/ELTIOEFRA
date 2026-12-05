@@ -3,7 +3,7 @@ titulo: Registro cronológico de notas del cliente y del usuario
 tipo: registro
 confianza: alta
 fuente: mensajes en las conversaciones de edición
-actualizado: 2026-12-03
+actualizado: 2026-12-05
 ---
 # Feedback (literal o casi literal)
 | Fecha | Quién | Nota | Acción |
@@ -24,3 +24,4 @@ actualizado: 2026-12-03
 | 2026-12-02 | cliente | le gustó el video; "se repite dos veces la Casa de Nariño"; "su voz suena con mucho brillo" | v2: repetición cortada, nueva EQ de voz (voz.py) |
 | 2026-12-02 | usuario | "Edítalo, agrégale fotos o videos que encuentres de la noticia" | Parte 2 con Wikimedia Commons + gráfico de billetes |
 | 2026-12-03 | usuario | "Siguiente video, busca imágenes de la noticia y los videos" | Parte 3 con Commons; sin videos disponibles |
+| 2026-12-05 | usuario | "Siguiente video" (Galán, sin material extra) | edición completa con Commons |

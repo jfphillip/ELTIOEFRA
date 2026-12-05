@@ -16,9 +16,16 @@ UA = {"User-Agent": "ShortVideoEditTool/1.1 (image licence lookup; python-urllib
 OK = re.compile(r"^(cc0|public domain|pd|cc by(-sa)? [\d.]+|cc by(-sa)?)", re.I)
 
 
+_last = [0.0]
+MIN_GAP = 4.0   # s between requests: back-to-back downloads hit 429 and sat in backoff for minutes (2026-12-05)
+
+
 def fetch(url, tries=5):
-    """GET with backoff: Wikimedia answers 429 to bursts."""
+    """GET with throttling + backoff: Wikimedia answers 429 to bursts."""
     for k in range(tries):
+        wait = _last[0] + MIN_GAP - time.time()
+        if wait > 0: time.sleep(wait)
+        _last[0] = time.time()
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
         except urllib.error.HTTPError as e:

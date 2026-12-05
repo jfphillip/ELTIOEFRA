@@ -3,7 +3,7 @@ titulo: Ritmo y densidad visual medidos en nuestras entregas
 tipo: observacion
 confianza: media
 fuente: herramientas/qa.py --cortes sobre las 5 entregas (2026-11-29); sin métricas de plataforma todavía
-actualizado: 2026-12-03
+actualizado: 2026-12-05
 ---
 # Ritmo medido (cortes duros detectados por `hyperframes measure cuts`)
 
@@ -19,6 +19,7 @@ actualizado: 2026-12-03
 | Sexo, poder y contratos v2 | 18.8 s | 9 | 4.76 | 3.8 s | 0 |
 | Parte 2 Procuraduría v1 | 34.6 s | 17 | 4.91 | 6.7 s | 0 |
 | Parte 3 8.000 millones v1 | 39.9 s | 12 | 3.01 | 6.1 s | 0 |
+| Galán pena o gloria v1 | 31.2 s | ver QA.md | ~3.2 | ≤ 8 s tras corrección | 0 |
 
 **Observación:** las notas del cliente pidieron más ritmo justo después de las entregas de 0–1.2 cortes/10 s; desde
 ~3 cortes/10 s solo hubo ajustes finos. Correlación, no causalidad: no hay métricas de retención.

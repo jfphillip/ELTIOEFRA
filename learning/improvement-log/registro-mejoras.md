@@ -3,11 +3,12 @@ titulo: Historial de mejoras del sistema
 tipo: registro
 confianza: alta
 fuente: commits del repositorio
-actualizado: 2026-12-02
+actualizado: 2026-12-05
 ---
 # Mejoras (más reciente arriba). Estado: confirmada = probada con evidencia; experimental = sin probar en producción.
 | Fecha | Cambio | Motivo | Prueba | Estado | Revertir |
 |---|---|---|---|---|---|
+| 2026-12-05 | `commons.py`: mínimo 4 s entre peticiones | 429 y esperas de minutos en descargas seguidas | descargas posteriores sin bloqueos | confirmada | MIN_GAP = 0 |
 | 2026-12-02 | `voz.py` (limpieza de voz con EQ cálida, estándar para todos los proyectos) | cliente: "mucho brillo"; la cadena se copiaba a mano | agudos 4–8 kHz: −18.8 → −22.6 dB en la mezcla final; graves +1.4 dB; mismo resultado que la cadena probada | confirmada | usar la cadena anterior (documentada en voz.py) |
 | 2026-12-02 | `commons.py` (Wikimedia Commons con licencia y autor) | el cliente no mandó imágenes; el usuario autorizó stock | 5 imágenes bajadas y usadas; licencias filtradas | confirmada | no usarlo |
 | 2026-12-02 | `hf_base.Video.write(no_caps=...)` | subtítulos duplicaban las palabras gigantes del hook | snapshot + tests 8/8 | confirmada | omitir el parámetro |

@@ -3,7 +3,7 @@ titulo: Errores técnicos encontrados y su arreglo
 tipo: registro
 confianza: alta
 fuente: incidentes reales en proyectos 2026-11-23 a 2026-11-29
-actualizado: 2026-12-02
+actualizado: 2026-12-05
 ---
 # Errores que ya nos pasaron (no repetir)
 
@@ -17,6 +17,10 @@ actualizado: 2026-12-02
 | 2026-11-27 | Recorte de foto mostrando la silla, no a las personas | `object-position` centrado en collage | elegir el `object-position` mirando el snapshot |
 | 2026-11-28 | Subtítulo "PORQUE" fantasma hasta el final | Whisper devolvió palabra de duración 0 → clip con `data-duration=0` | `build3.py` repara palabras de duración 0; `qa.py` lo detecta |
 | 2026-11-28 | Instagram no descarga | red del entorno | pedir el MP4 al usuario |
+| 2026-12-05 | Whisper se come "berraco" al unir frases ("verá que") y alucina "¡Gracias por ver el vídeo!" en silencios | límites del modelo en palabras coloquiales y silencio | transcribir el tramo aislado; insertar la palabra a mano en words.json con tiempos por energía |
+| 2026-12-05 | El remate del hook (tachado) se veía 2 frames | el corte de sección llegaba justo después de la palabra | mantener el hook ≥ 0.7 s después de su última animación |
+| 2026-12-05 | Cambio de encuadre 1.16→1.08 no cuenta como corte (QA: plano 8.9 s) | diferencia de escala muy pequeña | saltos de encuadre ≥ 0.1 de escala, con flash |
+| 2026-12-05 | Wikimedia 429 en descargas seguidas (esperas de minutos) | ráfagas de peticiones | `commons.py` espacia peticiones ≥ 4 s |
 | 2026-12-02 | Billetes animados quietos tapando la pregunta y la cara + tarjeta amarilla vacía | elementos que "aterrizan" en pantalla + clase `.q` anidada dos veces | objetos decorativos atraviesan el cuadro y salen; no anidar la misma clase de tarjeta |
 | 2026-12-02 | Voz "con mucho brillo" en todas las entregas hasta v1 de Sexo, poder y contratos | EQ +3 dB a 3.2 kHz y −3 dB a 250 Hz: +4.6 dB de agudos sobre la voz original (medido) | `herramientas/voz.py` con EQ cálida; medir bandas 4–8 / 8–16 kHz contra la voz cruda |
 | 2026-12-02 | Mantuve una repetición "retórica" y al cliente le molestó | la regla 2b tenía una excepción que el cliente no comparte | sin excepciones: cortar la repetición; si el final queda cojo, que lo cierre el gráfico/sello |
