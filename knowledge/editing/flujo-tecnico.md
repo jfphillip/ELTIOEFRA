@@ -3,14 +3,15 @@ titulo: Flujo técnico de edición y parámetros verificados
 tipo: protocolo
 confianza: alta
 fuente: proyectos 2026-11-23 a 2026-11-28 (todos renderizados y medidos con herramientas/qa.py)
-actualizado: 2026-12-02
+actualizado: 2026-12-05
 ---
 # Flujo técnico (lo que funciona hoy)
 
 1. **Ingesta**: copiar material a `scratchpad/vN/`; `ffprobe`; hoja de contacto (`fps=1/3,tile`). Las fotos del cliente van a `public/assets/img/`.
 1b. **Sin imágenes del cliente**: `herramientas/commons.py buscar "<tema>"` → `bajar "File:..." img.jpg` (licencia y autor en `img.jpg.json`); juntar créditos en `creditos.txt`.
 1c. **Hook**: si el video abre con relleno ("Escuchen colombianos…"), empezar en la frase fuerte; con palabras gigantes en el hook, ocultar subtítulos ahí (`no_caps`).
-2. **Audio limpio**: `herramientas/voz.py a.mp4 a` (voz del cliente) y `voz.py b.mp4 b --radio` (clips de noticia) → `X_clean.wav` + `X_clean_db.npy` + umbral sugerido.
+2. **Varios clips del mismo tema** → un solo video: `plan.json` con fuentes a, b… (cutplan las une; se puede reordenar frases entre clips).
+2b. **Audio limpio**: `herramientas/voz.py a.mp4 a` (voz del cliente) y `voz.py b.mp4 b --radio` (clips de noticia) → `X_clean.wav` + `X_clean_db.npy` + umbral sugerido.
    EQ vigente (2026-12-02): SIN realce de presencia, high-shelf −4 dB desde 6 kHz, +1.5 dB a 220 Hz, de-esser 0.4. La EQ anterior (+3 dB a 3.2 kHz) daba +4.6 dB de agudos: el cliente dijo "mucho brillo".
 3. **Transcribir**: `herramientas/tx.py Systran/faster-whisper-medium audio16k.wav words.json` (offline: `HF_HUB_OFFLINE=1`).
 4. **Plan de cortes** `plan.json` → `herramientas/cutplan.py DIR`: corta por energía (umbral = ~p10+8 dB del clip; voz

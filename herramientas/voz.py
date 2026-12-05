@@ -31,6 +31,18 @@ def main():
     db = 20 * np.log10(r / 32768); np.save(f"{pre}_clean_db.npy", db)
     p = np.percentile(db, [10, 50])
     thr = -34 if "--radio" in sys.argv else -36   # thresholds used in every delivery so far (cutplan "thr")
+    if p[0] > -42:
+        # Noisy room/car (2026-12-05: p10 -29 dB, voice only ~10 dB above the noise -> no pause detected at -36).
+        # The cut uses a detection-only envelope: voice band + aggressive denoise; the output audio is unchanged.
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-vn", "-af",
+                        "highpass=f=200,lowpass=f=3500,afftdn=nf=-20:nr=40:tn=1,afftdn=nf=-20:nr=30",
+                        "-ar", "48000", "-ac", "1", f"{pre}_det.wav"], check=True)
+        w = wave.open(f"{pre}_det.wav"); d = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
+        n = len(d) // hop
+        db = 20 * np.log10(np.sqrt((d[:n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-9) - 20 * np.log10(32768)
+        np.save(f"{pre}_clean_db.npy", db)
+        thr = round(float(np.percentile(db, 10)) + 7)
+        print(f"{pre}: grabación RUIDOSA (p10 {p[0]:.1f} dB) -> envolvente de detección guardada en {pre}_clean_db.npy")
     print(f"{pre}_clean.wav listo | piso de ruido p10 {p[0]:.1f} dB, mediana {p[1]:.1f} dB | umbral para plan.json: {thr}")
 
 

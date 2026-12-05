@@ -17,6 +17,8 @@ actualizado: 2026-12-05
 
 | Galán pena o gloria | Foto del aludido + pregunta "¿MÁS PENA QUE GLORIA?" con la palabra positiva tachada en rojo | 0 s | sin feedback aún |
 
+| Justicia (2 selfies) | Reordenar: la frase más fuerte (2.ª del original) pasa al inicio, sin repetirla después; estatua de la Justicia + lluvia de billetes | 0 s | sin feedback aún |
+
 **Patrón vigente (preferencia confirmada):** frase más fuerte en ≤ 2 s + foto a pantalla completa + titular + golpe sonoro en 0.0 s.
 
 **Hipótesis abiertas** (ver learning/experiments): ¿pregunta vs. afirmación? ¿cita de la noticia ("Ni peligro, no confío en ella") vs. frase del cliente? Solo se resuelven con estadísticas reales.

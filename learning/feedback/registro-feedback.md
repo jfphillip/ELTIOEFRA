@@ -25,3 +25,4 @@ actualizado: 2026-12-05
 | 2026-12-02 | usuario | "Edítalo, agrégale fotos o videos que encuentres de la noticia" | Parte 2 con Wikimedia Commons + gráfico de billetes |
 | 2026-12-03 | usuario | "Siguiente video, busca imágenes de la noticia y los videos" | Parte 3 con Commons; sin videos disponibles |
 | 2026-12-05 | usuario | "Siguiente video" (Galán, sin material extra) | edición completa con Commons |
+| 2026-12-05 | cliente (vía usuario) | "quiere que seas autónoma e investigues, pongas videos, fotos y demás; los videos le han gustado" | regla de autonomía; dos selfies unidos en uno |

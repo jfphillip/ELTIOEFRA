@@ -17,6 +17,7 @@ actualizado: 2026-12-05
 | 2026-11-27 | Recorte de foto mostrando la silla, no a las personas | `object-position` centrado en collage | elegir el `object-position` mirando el snapshot |
 | 2026-11-28 | Subtítulo "PORQUE" fantasma hasta el final | Whisper devolvió palabra de duración 0 → clip con `data-duration=0` | `build3.py` repara palabras de duración 0; `qa.py` lo detecta |
 | 2026-11-28 | Instagram no descarga | red del entorno | pedir el MP4 al usuario |
+| 2026-12-05 | Grabación en carro: el corte no encontraba pausas | piso de ruido −29 dB (voz solo ~10 dB encima) | `voz.py` detecta p10 > −42 dB y guarda una envolvente de detección (banda de voz + doble afftdn) con su umbral |
 | 2026-12-05 | Whisper se come "berraco" al unir frases ("verá que") y alucina "¡Gracias por ver el vídeo!" en silencios | límites del modelo en palabras coloquiales y silencio | transcribir el tramo aislado; insertar la palabra a mano en words.json con tiempos por energía |
 | 2026-12-05 | El remate del hook (tachado) se veía 2 frames | el corte de sección llegaba justo después de la palabra | mantener el hook ≥ 0.7 s después de su última animación |
 | 2026-12-05 | Cambio de encuadre 1.16→1.08 no cuenta como corte (QA: plano 8.9 s) | diferencia de escala muy pequeña | saltos de encuadre ≥ 0.1 de escala, con flash |

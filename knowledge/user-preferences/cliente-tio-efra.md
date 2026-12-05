@@ -3,7 +3,7 @@ titulo: Preferencias y reglas del cliente El Tío Efra
 tipo: preferencia
 confianza: alta
 fuente: notas del cliente y del usuario (editor) 2026-11-23 a 2026-11-28, ver learning/feedback/registro-feedback.md
-actualizado: 2026-12-03
+actualizado: 2026-12-05
 ---
 # Cliente: El Tío Efra
 
@@ -37,6 +37,10 @@ noticia dicen.
 - No usar fotos de niños reales identificables para ilustrar un argumento político (paisaje en su lugar).
 - Si una foto no muestra exactamente lo que dice el rótulo (p. ej. reunión donde solo sale una persona), rotular con fecha y fuente ("Casa de Nariño, nov. 2023 · Foto: Presidencia").
 - Videos de la noticia: Commons no los tiene y medios/YouTube están bloqueados → pedir el MP4 si el cliente lo tiene; si no, fotos + gráficos animados (contadores, lluvia de billetes).
+
+## Autonomía (2026-12-05)
+- El cliente quiere que el equipo sea **autónomo**: investigar, poner fotos/videos y decidir la edición sin pedir permiso. Los videos entregados "le han gustado".
+- Implica: no esperar material; buscar imágenes con licencia, reordenar frases para un hook más fuerte, unir varios clips del mismo tema en un solo video.
 
 ## Aprobado explícitamente
 - Sexo, poder y contratos v1: "le gustó el video" (cliente 2026-12-02), con dos correcciones (repetición y brillo de voz) → v2.
