@@ -3,7 +3,7 @@ titulo: Errores técnicos encontrados y su arreglo
 tipo: registro
 confianza: alta
 fuente: incidentes reales en proyectos 2026-11-23 a 2026-11-29
-actualizado: 2026-12-05
+actualizado: 2026-12-06
 ---
 # Errores que ya nos pasaron (no repetir)
 
@@ -17,6 +17,10 @@ actualizado: 2026-12-05
 | 2026-11-27 | Recorte de foto mostrando la silla, no a las personas | `object-position` centrado en collage | elegir el `object-position` mirando el snapshot |
 | 2026-11-28 | Subtítulo "PORQUE" fantasma hasta el final | Whisper devolvió palabra de duración 0 → clip con `data-duration=0` | `build3.py` repara palabras de duración 0; `qa.py` lo detecta |
 | 2026-11-28 | Instagram no descarga | red del entorno | pedir el MP4 al usuario |
+| 2026-12-06 | Whisper con `initial_prompt` inventó una frase política en boca de un niño ("El Tigre, firme por la patria") | el prompt sesga la transcripción hacia las palabras sugeridas | NUNCA usar initial_prompt con frases esperadas; verificar tramos dudosos sin prompt |
+| 2026-12-06 | Voz infantil mal transcrita ("ganarero", "holapac") | Whisper medium no está entrenado para niños pequeños | subtítulos a mano con tiempos de los tramos verificados, mapeados por pieces.json |
+| 2026-12-06 | Clip vertical tratado como horizontal | el archivo guarda 1024×576 + rotación −90 | `cutplan.is_portrait` lee la rotación |
+| 2026-12-06 | audio_synth falló con video de 19 s | fundido más largo que el último segmento | env() recorta al largo disponible; test |
 | 2026-12-05 | Grabación en carro: el corte no encontraba pausas | piso de ruido −29 dB (voz solo ~10 dB encima) | `voz.py` detecta p10 > −42 dB y guarda una envolvente de detección (banda de voz + doble afftdn) con su umbral |
 | 2026-12-05 | Whisper se come "berraco" al unir frases ("verá que") y alucina "¡Gracias por ver el vídeo!" en silencios | límites del modelo en palabras coloquiales y silencio | transcribir el tramo aislado; insertar la palabra a mano en words.json con tiempos por energía |
 | 2026-12-05 | El remate del hook (tachado) se veía 2 frames | el corte de sección llegaba justo después de la palabra | mantener el hook ≥ 0.7 s después de su última animación |

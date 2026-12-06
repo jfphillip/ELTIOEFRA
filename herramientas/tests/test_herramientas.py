@@ -95,6 +95,16 @@ class Biblioteca(unittest.TestCase):
             self.assertTrue(any(abs(t - 1.0) < 0.05 for t in starts), starts)   # the hit lands on its cue
 
 
+class Musica(unittest.TestCase):
+    def test_video_corto_y_modo_mayor(self):
+        # 2026-12-06: a 19 s video crashed audio_synth (last bar shorter than its fade-in)
+        with tempfile.TemporaryDirectory() as d:
+            json.dump({"D": 6.0, "end_t": 4.0, "build_t": 2.0, "modo": "mayor", "hit": [0.0]}, open(os.path.join(d, "c.json"), "w"))
+            r = sh(sys.executable, os.path.join(H, "audio_synth.py"), d, os.path.join(d, "c.json"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(os.path.getsize(os.path.join(d, "music.wav")) > 100000)
+
+
 class HFBase(unittest.TestCase):
     def test_pagina_y_cues(self):
         sys.path.insert(0, H)

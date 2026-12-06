@@ -3,7 +3,7 @@ titulo: Preferencias y reglas del cliente El Tío Efra
 tipo: preferencia
 confianza: alta
 fuente: notas del cliente y del usuario (editor) 2026-11-23 a 2026-11-28, ver learning/feedback/registro-feedback.md
-actualizado: 2026-12-05
+actualizado: 2026-12-06
 ---
 # Cliente: El Tío Efra
 
@@ -41,6 +41,10 @@ noticia dicen.
 ## Autonomía (2026-12-05)
 - El cliente quiere que el equipo sea **autónomo**: investigar, poner fotos/videos y decidir la edición sin pedir permiso. Los videos entregados "le han gustado".
 - Implica: no esperar material; buscar imágenes con licencia, reordenar frases para un hook más fuerte, unir varios clips del mismo tema en un solo video.
+
+## Videos con menores (2026-12-06)
+- Tono positivo, sin ataques ni burlas; no acelerar la voz del niño; no añadir datos personales (finca/ubicación) más allá de lo que dice el propio video; recordar al usuario confirmar el consentimiento de los padres.
+- Nunca atribuir al niño frases que no dijo (verificar cada frase sin prompts).
 
 ## Aprobado explícitamente
 - Sexo, poder y contratos v1: "le gustó el video" (cliente 2026-12-02), con dos correcciones (repetición y brillo de voz) → v2.

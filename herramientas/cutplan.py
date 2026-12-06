@@ -26,9 +26,14 @@ tot = sum(p[2] - p[1] for p in pieces)
 print(len(pieces), "pieces", round(tot, 2), "s ->", round(tot / plan["speed"], 2), "s after speed-up")
 
 def is_portrait(path):
-    o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-                        "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip().split(",")
-    return int(o[1]) >= int(o[0])
+    """As displayed: phone clips often store 1024x576 + a 90/270 rotation flag (2026-12-06)."""
+    o = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                   "stream=width,height:stream_side_data=rotation", "-of", "json", path],
+                                  capture_output=True, text=True).stdout)["streams"][0]
+    w, h = o["width"], o["height"]
+    rot = next((abs(int(sd.get("rotation", 0))) for sd in o.get("side_data_list", []) if "rotation" in sd), 0)
+    if rot % 180 == 90: w, h = h, w
+    return h >= w
 
 # any number of sources: "a", "b", "c"... each needs SRC.mp4 + SRC_clean.wav (+ SRC_clean_db.npy for the cut)
 srcs = sorted({p[0] for p in pieces})

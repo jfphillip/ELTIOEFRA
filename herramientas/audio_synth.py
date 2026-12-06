@@ -21,13 +21,15 @@ def add(buf, x, at):
     i = int(at * SR); j = min(len(buf), i + len(x))
     if j > i: buf[i:j] += x[:j - i]
 def env(n, a, r):
-    e = np.ones(n); ai = max(1, int(a * SR)); ri = max(1, int(r * SR))
+    e = np.ones(n); ai = min(n, max(1, int(a * SR))); ri = min(n, max(1, int(r * SR)))   # short segments (2026-12-06)
     e[:ai] = np.linspace(0, 1, ai); e[-ri:] *= np.linspace(1, 0, ri); return e
 
-# ---------------- music: D minor, 80 bpm ----------------
+# ---------------- music: D minor (or D major with cues["modo"]="mayor"), 80 bpm ----------------
 beat = 0.75; bar = 4 * beat
 L = np.zeros(N); R = np.zeros(N)
-chords = [[50, 53, 57], [46, 50, 53], [43, 46, 50], [45, 49, 52]]  # Dm Bb Gm A
+chords = [[50, 53, 57], [46, 50, 53], [43, 46, 50], [45, 49, 52]]  # Dm Bb Gm A (dramatic, default)
+if CUES and CUES.get("modo") == "mayor":   # uplifting/epic for positive messages (2026-12-06)
+    chords = [[50, 54, 57], [45, 49, 52], [47, 50, 54], [43, 47, 50]]  # D A Bm G
 end_t = CUES["end_t"] if CUES else 32.3
 # string pad, one chord per bar, detuned saws
 for bi in range(int(np.ceil(end_t / bar))):

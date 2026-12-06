@@ -3,7 +3,7 @@ titulo: Registro cronológico de notas del cliente y del usuario
 tipo: registro
 confianza: alta
 fuente: mensajes en las conversaciones de edición
-actualizado: 2026-12-05
+actualizado: 2026-12-06
 ---
 # Feedback (literal o casi literal)
 | Fecha | Quién | Nota | Acción |
@@ -26,3 +26,4 @@ actualizado: 2026-12-05
 | 2026-12-03 | usuario | "Siguiente video, busca imágenes de la noticia y los videos" | Parte 3 con Commons; sin videos disponibles |
 | 2026-12-05 | usuario | "Siguiente video" (Galán, sin material extra) | edición completa con Commons |
 | 2026-12-05 | cliente (vía usuario) | "quiere que seas autónoma e investigues, pongas videos, fotos y demás; los videos le han gustado" | regla de autonomía; dos selfies unidos en uno |
+| 2026-12-06 | cliente (nota de voz) | video con el sobrino de James "para que le llegue al Tigre"; no sabe cómo hacérselo llegar | video viral + publicacion.txt con texto y pasos |

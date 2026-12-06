@@ -3,11 +3,13 @@ titulo: Historial de mejoras del sistema
 tipo: registro
 confianza: alta
 fuente: commits del repositorio
-actualizado: 2026-12-05
+actualizado: 2026-12-06
 ---
 # Mejoras (más reciente arriba). Estado: confirmada = probada con evidencia; experimental = sin probar en producción.
 | Fecha | Cambio | Motivo | Prueba | Estado | Revertir |
 |---|---|---|---|---|---|
+| 2026-12-06 | `audio_synth.py`: modo mayor (`cues["modo"]="mayor"`) + fundidos recortados para videos cortos | mensaje positivo con un niño; crash en 19 s | test Musica OK; mezcla −13.7 LUFS | confirmada | quitar la clave "modo" |
+| 2026-12-06 | `cutplan.is_portrait` con rotación | clip de móvil 1024×576 rotado | a.mp4 detectado vertical | confirmada | git revert |
 | 2026-12-05 | `voz.py`: envolvente de detección automática para grabaciones ruidosas | carro con piso −29 dB: 0 pausas detectadas | umbrales sugeridos −67/−60 (a mano: −64/−60); grabación silenciosa sin cambios (−36) | confirmada | borrar el bloque `if p[0] > -42` |
 | 2026-12-05 | `commons.py`: mínimo 4 s entre peticiones | 429 y esperas de minutos en descargas seguidas | descargas posteriores sin bloqueos | confirmada | MIN_GAP = 0 |
 | 2026-12-02 | `voz.py` (limpieza de voz con EQ cálida, estándar para todos los proyectos) | cliente: "mucho brillo"; la cadena se copiaba a mano | agudos 4–8 kHz: −18.8 → −22.6 dB en la mezcla final; graves +1.4 dB; mismo resultado que la cadena probada | confirmada | usar la cadena anterior (documentada en voz.py) |
